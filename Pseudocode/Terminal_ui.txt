@@ -11,15 +11,32 @@ BEGIN
             self.render()
             self.update()
         
+        DEFINE get_board_string(self):
+            output = ""
+            
+            # Top Border
+            output += "+" + "-" * self.board.board_width + "+\n"
+            
+            # Middle
+            FOR y in RANGE(self.board.board_height):
+                output += "|"
+                FOR x in RANGE(self.board.board_width):
+                    IF self.board.board[y][x] == 1:
+                        output += "#"
+                    ELSE:
+                        output += " "
+                output += "|\n"
+                
+            # Bottom Border
+            output += "+" + "-" * self.board.board_width + "+"
+            
+            RETURN output
+
         DEFINE render(self):
             os.system("clear")
-            FOR y in RANGE(self.board.board_height) DO
-                FOR x in RANGE(self.board.board_width) DO
-                    IF self.board.board[y][x] == 1 THEN
-                        PRINT #, END ""
-                    ELSE:
-                        PRINT " ", END ""
-                PRINT()
+            frame = self.get_board_string()
+            PRINT(frame)
+
         DEFINE update(self):
             self.board.next_generation()
             time.sleep(0.5)

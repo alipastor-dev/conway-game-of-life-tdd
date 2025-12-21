@@ -1,0 +1,58 @@
+BEGIN
+    IMPORT pytest
+    FROM board IMPORT Board
+    FROM Terminal_ui IMPORT Game
+
+    DEFINE test_board_dimension:
+        board = Board(10,20)
+
+        assert board.board_height == 20
+        assert board.board_width == 10
+        assert len(board.board[0]) == 10
+        assert len(board.board) == 20
+    
+    DEFINE test_neigbor_counting():
+        board = Board(5,5)
+        board.board[0][1] = 1
+        board.board[1][0] = 1
+        board.board[1][1] = 1
+        lives = board.count_live_neighbors(0, 0)
+        expected_lives = 3
+        assert lives == expected_lives
+
+        DEFINE test_blinker_pattern():
+        board = Board(5,5)
+        board.board[2[1] = 1
+        board.board[2][2] = 1
+        board.board[2][3] = 1
+        board.next_generation()
+
+        #Check live cells
+        assert board.board[1][2] == 1
+        assert board.board[2][2] == 1
+        assert board.board[3][2] == 1
+
+        #Check deadcells
+        assert board.board[2][1] == 0
+        assert board.board[2][3] == 0
+
+
+    DEFINE test_render_output():
+        game = Game()
+        game.board = Board(3, 3) 
+        
+        game.board.board[1][1] = 1
+        
+        
+        result = game.get_board_string()
+        
+        # ASSERT: Does it look like this?
+        # +---+
+        # |   |
+        # | # |
+        # |   |
+        # +---+
+        
+        expected_string = "+---+\n|   |\n| # |\n|   |\n+---+"
+        
+        assert result == expected_string
