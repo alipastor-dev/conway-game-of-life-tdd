@@ -1,0 +1,29 @@
+BEGIN
+    IMPORT OS, TIME
+    FROM board import board
+
+    CLASS Game():
+        DEFINE __init__(self)
+            self.board = Board(40, 35)
+        
+        DEFINE run(self):
+        WHILE True:
+            self.render()
+            self.update()
+        
+        DEFINE render(self):
+            os.system("clear")
+            FOR y in RANGE(self.board.board_height) DO
+                FOR x in RANGE(self.board.board_width) DO
+                    IF self.board.board[y][x] == 1 THEN
+                        PRINT #, END ""
+                    ELSE:
+                        PRINT " ", END ""
+                PRINT()
+        DEFINE update(self):
+            self.board.next_generation()
+            time.sleep(0.5)
+
+    if __name__ == "__main__":
+        game = Game()
+        game.run()

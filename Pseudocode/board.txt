@@ -1,0 +1,19 @@
+BEGIN
+    
+    CLASS BOARD:
+        DEFINE __init__(self, board_width: INT, board_height: INT):
+            self.board_width = board_width
+            self.board_height = board_height
+            self.board = []
+        
+        DEFINE create_board():
+           for y in range(board_height):
+                new_list = []
+               for x in range(board_width):
+                   new_list.append(0)
+            self.board.append(new_list) 
+
+        DEFINE count_live_neighbors(self, x, y):
+            count = 0
+            for row in self.board:
+                for cell in row[x]

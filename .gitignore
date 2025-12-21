@@ -1,0 +1,15 @@
+# --- Python Traces ---
+__pycache__/
+*.pyc
+
+# --- Virtual Environment  ---
+venv/
+env/
+.env
+
+# --- Testing ---
+.pytest_cache/
+
+# --- Operating System  ---
+.DS_Store
+Thumbs.db
