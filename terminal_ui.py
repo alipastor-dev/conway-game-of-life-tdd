@@ -4,7 +4,7 @@ from board import Board
 
 
 class Game():
-    def __init__(self):
+    def __init__(self) -> None:
         self.board = Board(40, 35)
 
     def run(self):
@@ -12,7 +12,7 @@ class Game():
             self.render()
             self.update()
 
-    def get_board_string(self):
+    def get_board_string(self) -> str:
         output = ""
 
         # Top border
@@ -27,17 +27,22 @@ class Game():
                 else:
                     output += " "
             output += "|\n"
-        
+
         output += "+" + "-" * self.board.board_width + "+"
 
         return output
-            
-    def render(self):
+
+    def render(self) -> None:
+
+        # Use os.name to detect the operating system
+        # (Windows vs. Unix) and clear the terminal accordingly, ensuring
+        # cross-platform compatibility.
+
         os.system("cls" if os.name == "nt" else "clear")
         frame = self.get_board_string()
         print(frame)
-    
-    def update(self):
+
+    def update(self) -> None:
         self.board.next_generation()
         time.sleep(0.5)
 

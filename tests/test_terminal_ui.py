@@ -1,8 +1,5 @@
-import pytest
 from terminal_ui import Game
 from board import Board
-
-
 
 
 def test_render_output():
@@ -21,5 +18,5 @@ def test_render_output():
     # +---+
 
     expected_string = "+---+\n|   |\n| # |\n|   |\n+---+"
-    
+
     assert result == expected_string

@@ -1,8 +1,7 @@
-import pytest
 from board import Board
 
 
-def test_board_dimesions():
+def test_board_dimensions():
     board = Board(10, 20)
     assert board.board_width == 10
     assert board.board_height == 20
@@ -11,7 +10,7 @@ def test_board_dimesions():
     assert len(board.board) == 20
 
 
-def test_neigbor_counting():
+def test_neighbor_counting():
     board = Board(5, 5)
 
     board.board[0][1] = 1

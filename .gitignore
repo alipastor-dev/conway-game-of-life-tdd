@@ -13,3 +13,6 @@ env/
 # --- Operating System  ---
 .DS_Store
 Thumbs.db
+
+# --- Planning & Design ---
+pseudocode/
