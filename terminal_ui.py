@@ -33,7 +33,7 @@ class Game():
         return output
             
     def render(self):
-        os.system("clear")
+        os.system("cls" if os.name == "nt" else "clear")
         frame = self.get_board_string()
         print(frame)
     
@@ -44,4 +44,5 @@ class Game():
 
 if __name__ == "__main__":
     game = Game()
+    game.board.board = game.board.initialize_randomly()
     game.run()
